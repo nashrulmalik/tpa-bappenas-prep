@@ -1,0 +1,30 @@
+A|Hujan deras mengguyur kawasan hulu selama tiga hari berturut-turut.|Permukiman di hilir sungai terendam banjir.|Hujan di hulu meningkatkan debit sungai sehingga hilir kebanjiran.
+B|Banyak penumpang beralih menggunakan kereta komuter.|Tarif parkir di pusat kota dinaikkan tiga kali lipat.|Kenaikan tarif parkir mendorong orang beralih ke kereta.
+E|Penjualan payung meningkat tajam.|Banyak jalan kota tergenang air.|Keduanya akibat dari curah hujan yang tinggi.
+D|Harga cabai naik karena gagal panen.|Jumlah penonton bioskop turun setelah film unggulan ditunda.|Masing-masing memiliki sebab sendiri yang tidak berkaitan.
+A|Virus menyerang sebagian besar peternakan ayam.|Harga telur di pasar melonjak.|Serangan virus mengurangi produksi telur sehingga harga naik.
+B|Sejumlah siswa mengalami keracunan.|Makanan di kantin sekolah tercemar bakteri.|Makanan tercemar menyebabkan keracunan.
+E|Lampu di seluruh kompleks padam.|Pompa air warga kompleks berhenti bekerja.|Keduanya akibat terputusnya aliran listrik.
+A|Pemerintah menurunkan bunga kredit perumahan.|Permintaan rumah baru meningkat.|Bunga kredit rendah meningkatkan kemampuan membeli rumah.
+C|Pabrik di tepi sungai membuang limbah tanpa diolah.|Pemilik kedai kopi memberi potongan harga bagi pelajar.|Keduanya tindakan yang dapat menjadi sebab, tetapi tidak saling berhubungan.
+B|Petani mempercepat masa panen.|Badan meteorologi memperingatkan akan datangnya badai pekan depan.|Peringatan badai membuat petani memanen lebih awal.
+E|Penerbangan pagi dari bandara itu ditunda.|Jarak pandang pengemudi di jalan sekitar bandara sangat terbatas.|Keduanya akibat dari kabut tebal.
+D|Rina terlambat karena ban sepedanya bocor.|Ekspor kopi menurun karena panen buruk.|Sebabnya berlainan dan tidak berkaitan.
+A|Perusahaan memasang mesin otomatis di lini produksi.|Jumlah barang yang dihasilkan setiap jam meningkat.|Otomatisasi mempercepat produksi.
+B|Tanah longsor menimbun jalan desa.|Hutan di lereng bukit habis ditebang.|Lereng gundul mudah longsor.
+E|Warga berebut membeli masker.|Rumah sakit dipenuhi pasien sesak napas.|Keduanya akibat dari kabut asap.
+C|Dinas pertamanan menanam seribu pohon di sepanjang jalan.|Klub sepak bola kota mengganti pelatihnya.|Dua tindakan yang berdiri sendiri dan tidak berhubungan.
+A|Andi belajar teratur sepanjang semester.|Nilai ujian Andi meningkat.|Belajar teratur menyebabkan nilai naik.
+B|Kemacetan di Jalan Merdeka berkurang.|Jalan layang di persimpangan Jalan Merdeka mulai dioperasikan.|Jalan layang mengurai kemacetan.
+E|Daun-daun pohon jati berguguran.|Debit air sumur warga menyusut.|Keduanya akibat musim kemarau.
+D|Bus wisata mogok karena mesinnya terlalu panas.|Perpustakaan tutup karena direnovasi.|Setiap peristiwa memiliki sebabnya sendiri.
+A|Nilai tukar mata uang dalam negeri melemah tajam.|Harga barang elektronik impor naik.|Pelemahan mata uang membuat barang impor lebih mahal.
+B|Antrean di puskesmas menjadi lebih pendek.|Puskesmas menerapkan pendaftaran secara daring.|Pendaftaran daring mengurangi antrean.
+E|Toko oleh-oleh di kota itu kebanjiran pembeli.|Hampir semua kamar hotel di kota itu terisi.|Keduanya akibat ramainya wisatawan.
+C|Sekolah mengubah jam masuk menjadi lebih siang.|Pemilik lahan memagari kebunnya.|Dua tindakan tanpa kaitan satu sama lain.
+A|Kabel laut penghubung internet antarpulau putus.|Layanan perbankan daring di pulau itu terganggu.|Layanan daring bergantung pada sambungan internet.
+B|Banyak ikan di danau mati mengapung.|Kadar oksigen air danau turun drastis.|Kekurangan oksigen menyebabkan ikan mati.
+E|Sirene peringatan di pantai berbunyi.|Warga pesisir berlari menuju bukit setelah merasakan guncangan kuat.|Keduanya akibat gempa besar yang berpotensi tsunami.
+D|Konser dibatalkan karena penyanyinya sakit.|Harga tiket kereta naik karena biaya perawatan bertambah.|Kedua akibat memiliki sebab yang tidak berkaitan.
+A|Pemilik restoran mengganti juru masak andalannya dengan juru masak yang kurang terampil.|Banyak pelanggan mengeluhkan rasa makanan.|Pergantian juru masak menurunkan mutu masakan.
+B|Peserta lomba lari berkurang separuh dari tahun lalu.|Biaya pendaftaran lomba lari dinaikkan empat kali lipat.|Biaya mahal mengurangi jumlah peserta.

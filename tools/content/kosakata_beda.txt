@@ -1,0 +1,60 @@
+melati|mawar|anggrek|kenanga|bayam|Bayam adalah sayuran, yang lain bunga
+gitar|biola|kecapi|harpa|seruling|Seruling ditiup, yang lain alat musik berdawai
+paus|lumba-lumba|kelelawar|kucing|hiu|Hiu adalah ikan, yang lain mamalia
+meter|kilometer|inci|kaki|liter|Liter satuan volume, yang lain satuan panjang
+Merkurius|Venus|Mars|Saturnus|Bulan|Bulan adalah satelit, yang lain planet
+emas|perak|tembaga|besi|intan|Intan adalah nonlogam (karbon), yang lain logam
+cemara|jati|mahoni|meranti|padi|Padi adalah rumput-rumputan, yang lain pohon berkayu
+gembira|riang|senang|bahagia|pilu|Pilu berarti sedih, yang lain bermakna gembira
+novel|cerpen|roman|hikayat|kamus|Kamus adalah buku rujukan, yang lain karya fiksi
+jantung|paru-paru|hati|ginjal|siku|Siku bagian luar tubuh, yang lain organ dalam
+kapal|perahu|sampan|rakit|kereta|Kereta adalah kendaraan darat, yang lain kendaraan air
+pedang|pisau|golok|celurit|palu|Palu alat pemukul, yang lain alat pemotong
+Oslo|Berlin|Madrid|Roma|Tokyo|Tokyo ibu kota di Asia, yang lain di Eropa
+rupiah|yen|baht|ringgit|obligasi|Obligasi adalah surat utang, yang lain mata uang
+jahe|kunyit|kencur|lengkuas|cengkih|Cengkih berupa kuncup bunga, yang lain rimpang
+bujur sangkar|persegi panjang|segitiga|trapesium|kubus|Kubus bangun ruang, yang lain bangun datar
+hakim|jaksa|pengacara|panitera|bidan|Bidan bekerja di bidang kesehatan, yang lain di bidang peradilan
+elang|rajawali|merpati|pipit|penguin|Penguin tidak dapat terbang, yang lain dapat
+radio|televisi|telepon|komputer|sepeda|Sepeda tidak membutuhkan listrik, yang lain memerlukannya
+pantun|syair|gurindam|soneta|biografi|Biografi berbentuk prosa, yang lain puisi
+kopi|teh|susu|sirop|roti|Roti adalah makanan, yang lain minuman
+Januari|Maret|Mei|Juli|Juni|Juni terdiri atas 30 hari, yang lain 31 hari
+semut|lebah|kupu-kupu|belalang|laba-laba|Laba-laba berkaki delapan (araknida), yang lain serangga
+Toba|Singkarak|Poso|Sentani|Musi|Musi adalah sungai, yang lain danau
+Merapi|Semeru|Rinjani|Kerinci|Mahakam|Mahakam adalah sungai, yang lain gunung
+4|9|16|25|20|20 bukan bilangan kuadrat, yang lain bilangan kuadrat
+2|3|5|7|9|9 bukan bilangan prima, yang lain bilangan prima
+bata|semen|pasir|genting|lem kertas|Lem kertas alat tulis kantor, yang lain bahan bangunan
+sendok|garpu|piring|mangkuk|bantal|Bantal perlengkapan tidur, yang lain peralatan makan
+angin puting beliung|gempa bumi|tsunami|letusan gunung|kebocoran reaktor|Kebocoran reaktor akibat teknologi, yang lain bencana alam
+berlari|melompat|berjalan|merangkak|berpikir|Berpikir kegiatan mental, yang lain gerakan tubuh
+hemat|jujur|rajin|sabar|kikir|Kikir adalah sifat buruk, yang lain sifat baik
+dokter|perawat|apoteker|radiografer|arsitek|Arsitek bukan tenaga kesehatan
+sepatu|sandal|selop|terompah|topi|Topi dipakai di kepala, yang lain di kaki
+oksigen|nitrogen|helium|hidrogen|raksa|Raksa berwujud cair pada suhu ruang, yang lain gas
+lengan|kaki|leher|punggung|kalung|Kalung adalah perhiasan, yang lain bagian tubuh
+asam|manis|pahit|asin|wangi|Wangi berkaitan dengan bau, yang lain rasa
+merah|biru|kuning|hijau|bulat|Bulat adalah bentuk, yang lain warna
+gulma|hama|wabah tikus|jamur parasit|pupuk|Pupuk menyuburkan tanaman, yang lain merugikan tanaman
+sultan|raja|kaisar|ratu|menteri|Menteri adalah pembantu kepala pemerintahan, yang lain penguasa monarki
+kertas|buku|pena|penghapus|kompor|Kompor alat dapur, yang lain alat tulis-menulis
+bensin|solar|minyak tanah|avtur|air raksa|Air raksa adalah logam cair, yang lain bahan bakar
+beton|keramik|kaca|marmer|kapas|Kapas bersifat lunak, yang lain keras
+karate|judo|silat|taekwondo|renang|Renang bukan olahraga bela diri
+tari saman|tari piring|tari kecak|tari pendet|tari balet|Balet berasal dari luar negeri, yang lain tari daerah Indonesia
+angklung|sasando|kolintang|gamelan|piano|Piano bukan alat musik tradisional Indonesia
+memotong|mengiris|mencincang|membelah|merekatkan|Merekatkan berarti menyatukan, yang lain memisahkan
+murid|siswa|pelajar|mahasiswa|rektor|Rektor adalah pemimpin perguruan tinggi, yang lain peserta didik
+harian|mingguan|bulanan|tahunan|kadang-kadang|Kadang-kadang tidak menunjukkan periode tetap
+ular|buaya|kadal|kura-kura|katak|Katak adalah amfibi, yang lain reptil
+jeruk|mangga|apel|pisang|wortel|Wortel adalah sayuran umbi, yang lain buah
+barometer|termometer|higrometer|anemometer|teleskop|Teleskop alat pengamatan, yang lain alat ukur unsur cuaca
+subjek|predikat|objek|keterangan|paragraf|Paragraf terdiri atas kalimat, yang lain unsur kalimat
+katun|wol|sutra|linen|nilon|Nilon adalah serat sintetis, yang lain serat alami
+ekspor|impor|transaksi|perdagangan|meditasi|Meditasi tidak berkaitan dengan kegiatan ekonomi
+kolera|tifus|tuberkulosis|difteri|influenza|Influenza disebabkan virus, yang lain bakteri
+presiden|gubernur|bupati|wali kota|komisaris|Komisaris jabatan di perusahaan, yang lain kepala pemerintahan
+galaksi|bintang|komet|asteroid|satelit komunikasi|Satelit komunikasi buatan manusia, yang lain benda langit alami
+tunggal|esa|satu|eka|jamak|Jamak berarti lebih dari satu, yang lain satu
+fajar|subuh|pagi|dini hari|petang|Petang adalah waktu sore, yang lain menjelang atau awal pagi
