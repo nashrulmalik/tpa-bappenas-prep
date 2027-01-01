@@ -6,8 +6,14 @@
 <title>Latihan TPA</title>
 <meta name="description" content="Latihan TPA mandiri: 10 paket, 2.500 soal dengan pembahasan.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f4f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13141b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f8">
+<script>
+// Dijalankan sebelum halaman digambar supaya tidak berkedip. Tanpa pilihan tersimpan, ikuti setelan perangkat.
+function pakaiTema(){var t;try{t=localStorage.getItem("tpa.tema")}catch(e){}
+if(t!=="gelap"&&t!=="terang")t=matchMedia("(prefers-color-scheme:dark)").matches?"gelap":"terang";
+document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="gelap"?"#13141b":"#f3f4f8"}
+pakaiTema();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">

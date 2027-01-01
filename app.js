@@ -48,9 +48,10 @@ const I = {
   tutup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   kisi: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/></svg>',
 };
+const tema = () => `<button class="ikon tema" type="button" role="switch" aria-checked="${document.documentElement.dataset.tema === "gelap"}" aria-label="Mode gelap" title="Ganti mode terang/gelap"><svg class="surya" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>`;
 const NAV = [["#/", "Dashboard", '<path class="isi" d="M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z"/>'], ["#/paket", "Paket Soal", '<path d="M6 3h12v18H6z"/><circle class="isi" cx="9.5" cy="9" r="1.2"/><circle class="isi" cx="9.5" cy="15" r="1.2"/><path d="M13 9h2.5M13 15h2.5"/>'], ["#/latihan", "Per Kelompok", '<circle cx="12" cy="12" r="9"/><circle class="isi" cx="12" cy="12" r="4"/>']];
 const nav = k => `<nav class="nav" aria-label="Menu utama">${NAV.map(([h, t, i]) => `<a href="${h}"${h === k ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${t}</a>`).join("")}</nav>`;
-const halaman = (k, isi) => { app.innerHTML = nav(k) + `<main class="hal">${isi}</main>`; };
+const halaman = (k, isi) => { app.innerHTML = nav(k) + `<main class="hal">${isi}${tema()}</main>`; };
 function dialog(isi) { dlg.innerHTML = `<div class="dlg">${isi}</div>`; if (!dlg.open) dlg.showModal(); }
 dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-tutup]")) dlg.close(); });
 const tanya = (judul, teks, ya, fn, bahaya) => {
@@ -164,7 +165,7 @@ function badanSoal(x, pilihan, buka) {
 }
 function bingkai({ judul, anak, kanan = "", x, pilihan, buka, bawah, keluar }, y = 0) {
   const b = badanSoal(x, pilihan, buka);
-  app.innerHTML = `<header class="bar"><div><a class="ikon" href="${keluar}" aria-label="Keluar" style="color:inherit">${I.tutup}</a><div class="jdl">${judul}<small class="angka">${anak}</small></div>${kanan}</div></header><main class="kerja${b.teks ? " dua" : ""}">${b.teks}${b.soal}</main><footer class="bawah"><div>${bawah}</div></footer>`;
+  app.innerHTML = `<header class="bar"><div><a class="ikon" href="${keluar}" aria-label="Keluar" style="color:inherit">${I.tutup}</a><div class="jdl">${judul}<small class="angka">${anak}</small></div>${kanan}${tema()}</div></header><main class="kerja${b.teks ? " dua" : ""}">${b.teks}${b.soal}</main><footer class="bawah"><div>${bawah}</div></footer>`;
   const t = $("details.teks"); if (t) t.ontoggle = () => teksTerbuka.set(x.q.ctx, t.open);
   scrollTo(0, y);
 }
@@ -232,6 +233,17 @@ async function jalanLatihan() {
   const tamat = () => { tombol = {}; halaman("#/latihan", `<header class="kepala"><h1>${s.judul} selesai</h1><p class="redup">${KEL[s.g][0]}</p></header><section class="lembar"><div class="sub-atas" style="border:0;padding:0"><span class="besar angka">${persen(s.b, s.j.length)}</span><p>${s.b} benar dari ${s.j.length} soal pada sesi ini.</p>${meter(s.b, s.j.length)}</div></section><div class="baris"><a class="tbl utama" href="#/latihan/${s.g}">Lanjut berlatih</a><a class="tbl" href="#/">Ke dashboard</a></div>`); scrollTo(0, 0); };
   tombol = { pilih: jawab, kanan: lanjut }; gambar();
 }
+
+// ───────── Tema ─────────
+const segarkanTema = () => { pakaiTema(); $(".tema")?.setAttribute("aria-checked", document.documentElement.dataset.tema === "gelap"); };
+app.addEventListener("click", e => {
+  if (!e.target.closest(".tema")) return;
+  const t = document.documentElement.dataset.tema === "gelap" ? "terang" : "gelap";
+  try { localStorage.setItem("tpa.tema", t); } catch {}
+  segarkanTema(); document.documentElement.dataset.tema = t; $(".tema").setAttribute("aria-checked", t === "gelap");
+});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", segarkanTema);
+addEventListener("storage", e => { if (e.key === "tpa.tema") segarkanTema(); });
 
 // ───────── Papan ketik dan rute ─────────
 let tombol = {};

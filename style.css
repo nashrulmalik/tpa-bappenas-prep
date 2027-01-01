@@ -1,8 +1,8 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:#f3f4f8;--kertas:#fff;--tinta:#1c1d29;--redup:#5b5e70;--garis:#d5d8e4;--cetak:#2f4bb8;--cetak-muda:#e4e9fb;--grafit:#25262f;--di-grafit:#fff;--benar:#12724f;--benar-muda:#e0f3ea;--salah:#b3321f;--salah-muda:#fbe7e3;--ragu:#8a5a00;--ragu-muda:#fdf0d2;
 --r:10px;--nav:60px}
-@media(prefers-color-scheme:dark){:root{--bg:#13141b;--kertas:#1c1e28;--tinta:#ececf3;--redup:#a3a7ba;--garis:#343747;--cetak:#9db0ff;--cetak-muda:#272d4b;--grafit:#ececf3;--di-grafit:#16171e;--benar:#62cfa2;--benar-muda:#17362b;--salah:#ff9c8a;--salah-muda:#432019;--ragu:#f0c05a;--ragu-muda:#3c2f10}}
+:root[data-tema=gelap]{color-scheme:dark;--bg:#13141b;--kertas:#1c1e28;--tinta:#ececf3;--redup:#a3a7ba;--garis:#343747;--cetak:#9db0ff;--cetak-muda:#272d4b;--grafit:#ececf3;--di-grafit:#16171e;--benar:#62cfa2;--benar-muda:#17362b;--salah:#ff9c8a;--salah-muda:#432019;--ragu:#f0c05a;--ragu-muda:#3c2f10}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--tinta);font:400 1rem/1.55 Archivo,system-ui,sans-serif}
@@ -26,6 +26,13 @@ a{color:var(--cetak)}
 .nav a[aria-current]{color:var(--cetak)}
 .nav a[aria-current] .isi{fill:currentColor}
 @media(min-width:800px){.nav{inset:0 0 auto;border:0;border-bottom:1px solid var(--garis);justify-content:center;gap:8px}.nav a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 18px;font-size:.9375rem}.hal{padding-top:calc(var(--nav) + 32px);padding-bottom:48px}}
+/* tema */
+.hal{position:relative}
+.hal>.tema{position:absolute;right:8px;top:16px}
+.hal>.kepala{padding-right:44px}
+@media(min-width:800px){.hal>.tema{top:calc(var(--nav) + 24px)}}
+.tema .bulan,[data-tema=gelap] .tema .surya{display:none}
+[data-tema=gelap] .tema .bulan{display:block}
 /* tombol */
 .tbl{min-height:46px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--garis);background:var(--kertas);font-weight:650;text-decoration:none;color:var(--tinta);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .tbl:hover{border-color:var(--cetak)}
@@ -144,3 +151,4 @@ dialog::backdrop{background:rgb(10 11 20/.55)}
 .ljk .sl{background:var(--salah-muda);border-color:var(--salah);color:var(--salah);border-style:dashed}
 .ljk .ks{border-color:var(--garis);color:var(--redup)}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:width .4s}.bulat{transition:background-color .12s}}
+@media(max-width:480px){.bar>div{gap:2px;padding:8px 6px}.bar .ikon{width:40px}.jam{font-size:1.15rem}}
