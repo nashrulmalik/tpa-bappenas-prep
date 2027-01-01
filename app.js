@@ -61,13 +61,23 @@ const tanya = (judul, teks, ya, fn, bahaya) => {
 
 // ───────── Statistik ─────────
 let saring = "semua";
+// Performa memakai jawaban terbaru saja, sebanyak dua set tiap kelompok (50 atau 30), supaya kemajuan cepat terlihat.
+// lalu = jendela sebelumnya (pembanding tren), semua = sepanjang waktu.
 function statistik(mode) {
-  const s = Object.fromEntries(GI.map(g => [g, { b: 0, t: 0, d: 0, dt: 0 }]));
-  for (const [, m, g, , , j, b, d] of D.log) {
+  const nol = () => ({ b: 0, t: 0, d: 0, dt: 0 }), s = Object.fromEntries(GI.map(g => [g, { ...nol(), lalu: nol(), semua: nol() }]));
+  const tambah = (x, b, j, d) => { x.t++; x.b += b; if (j >= 0) { x.d += d; x.dt++; } };
+  for (let i = D.log.length - 1; i >= 0; i--) {
+    const [, m, k, , , j, b, d] = D.log[i], g = GI[k], x = s[g], N = KEL[g][1] * 2;
     if (mode === "paket" && m || mode === "latihan" && !m) continue;
-    const x = s[GI[g]]; x.t++; x.b += b; if (j >= 0) { x.d += d; x.dt++; }
+    if (x.semua.t < N) tambah(x, b, j, d); else if (x.semua.t < 2 * N) tambah(x.lalu, b, j, d);
+    tambah(x.semua, b, j, d);
   }
   return s;
+}
+function tren(x, lalu) {
+  if (lalu.t < 10) return "";
+  const p = Math.round(x.b / x.t * 100) - Math.round(lalu.b / lalu.t * 100);
+  return p ? ` <span class="tren ${p > 0 ? "naik" : "turun"}"><span aria-hidden="true">${p > 0 ? "▲" : "▼"} ${Math.abs(p)}</span><span class="sr">${p > 0 ? "naik" : "turun"} ${Math.abs(p)} poin</span></span>` : "";
 }
 const gabung = xs => xs.reduce((a, x) => ({ b: a.b + x.b, t: a.t + x.t, d: a.d + x.d, dt: a.dt + x.dt }), { b: 0, t: 0, d: 0, dt: 0 });
 const terakhir = () => { const m = new Map(); for (const e of D.log) m.set(`${e[2]}.${e[3]}.${e[4]}`, e); return m; };
@@ -80,10 +90,10 @@ function dashboard() {
   ${a ? pitaLanjut(a) : !ada ? `<div class="baris"><a class="tbl utama" href="#/paket">Mulai paket soal</a><a class="tbl" href="#/latihan">Latihan per kelompok</a></div>` : ""}
   <section class="kisi" style="grid-template-columns:none">
     <div class="baris antara"><h2>Performa</h2><div class="saring" role="group" aria-label="Sumber data">${[["semua", "Semua"], ["paket", "Paket"], ["latihan", "Latihan"]].map(([k, t]) => `<button data-s="${k}" aria-pressed="${k === saring}">${t}</button>`).join("")}</div></div>
-    <div class="kisi">${SUB.map(s => { const x = gabung(s.g.map(g => st[g])); return `<section class="lembar"><div class="sub-atas"><h3>${s.nm}</h3><div class="baris antara"><span class="besar angka">${persen(x.b, x.t)}</span><span class="redup kecil angka" style="text-align:right">${x.t ? `${x.b} benar dari ${x.t}<br>${x.dt ? Math.round(x.d / x.dt) + " detik/soal" : "&nbsp;"}` : "belum ada data"}</span></div>${meter(x.b, x.t)}</div>
-      ${s.g.map(g => `<a class="kel" href="#/latihan/${g}"><span class="nm">${KEL[g][0]}</span><span class="angka">${st[g].t ? `<b>${persen(st[g].b, st[g].t)}</b> <span class="redup kecil">${st[g].b}/${st[g].t}</span>` : '<span class="redup">–</span>'}</span>${meter(st[g].b, st[g].t)}</a>`).join("")}</section>`; }).join("")}</div>
+    <div class="kisi">${SUB.map(s => { const x = gabung(s.g.map(g => st[g])), sm = gabung(s.g.map(g => st[g].semua)), lalu = s.g.every(g => st[g].lalu.t >= 10) ? gabung(s.g.map(g => st[g].lalu)) : { t: 0 }; return `<section class="lembar"><div class="sub-atas"><h3>${s.nm}</h3><div class="baris antara"><span class="besar angka">${persen(x.b, x.t)}${tren(x, lalu)}</span><span class="redup kecil angka" style="text-align:right">${x.t ? `${x.b} benar dari ${x.t}<br>${x.dt ? Math.round(x.d / x.dt) + " detik/soal" : "&nbsp;"}` : "belum ada data"}</span></div>${meter(x.b, x.t)}${sm.t > x.t ? `<span class="redup kecil angka">Sepanjang waktu ${persen(sm.b, sm.t)} dari ${sm.t.toLocaleString("id-ID")} jawaban</span>` : ""}</div>
+      ${s.g.map(g => `<a class="kel" href="#/latihan/${g}"><span class="nm">${KEL[g][0]}</span><span class="angka">${st[g].t ? `<b>${persen(st[g].b, st[g].t)}</b>${tren(st[g], st[g].lalu)} <span class="redup kecil">${st[g].b}/${st[g].t}</span>` : '<span class="redup">–</span>'}</span>${meter(st[g].b, st[g].t)}</a>`).join("")}</section>`; }).join("")}</div>
     ${lemah ? `<div class="pita"><p><b>${KEL[lemah][0]}</b> paling rendah saat ini, ${persen(st[lemah].b, st[lemah].t)} benar.</p><a class="tbl" href="#/latihan/${lemah}">Latih kelompok ini</a></div>` : ""}
-    <p class="redup kecil">Di mode paket, soal yang dikosongkan dihitung salah.${ada ? ` Target waktu tes: ${SUB.map(s => `${s.nm} ${Math.round(MENIT * 60 / jumlah(s))} detik`).join(", ")} per soal.` : ""}</p>
+    <p class="redup kecil">Persentase dihitung dari jawaban terbaru saja: 50 terakhir tiap kelompok, atau 30 untuk kelompok yang berisi 15 soal per paket. ▲▼ adalah selisih poin dari jawaban sebelum itu. Di mode paket, soal yang dikosongkan dihitung salah.${ada ? ` Target waktu tes: ${SUB.map(s => `${s.nm} ${Math.round(MENIT * 60 / jumlah(s))} detik`).join(", ")} per soal.` : ""}</p>
   </section>
   ${D.hasil.length ? `<section class="kisi" style="grid-template-columns:none"><h2>Riwayat paket</h2><div class="lembar gulir"><table><thead><tr><th>Tanggal</th><th>Paket</th><th class="n">Benar</th><th class="n">Nilai</th><th class="n">Waktu</th><th></th></tr></thead><tbody>${D.hasil.map((h, i) => `<tr><td>${tgl(h.t)}</td><td>Paket ${h.p + 1} ${SUB[h.s].nm}</td><td class="n angka">${h.b}/${h.j.length}</td><td class="n angka"><b>${persen(h.b, h.j.length)}</b></td><td class="n angka">${lama(h.d)}</td><td><a href="#/hasil/${i}">Pembahasan</a></td></tr>`).reverse().join("")}</tbody></table></div></section>` : ""}
   <section class="kisi" style="grid-template-columns:none"><h2>Data progres</h2><p class="redup kecil" style="max-width:62ch">Progres tersimpan di browser ini saja. Ekspor lalu impor berkasnya untuk pindah perangkat.</p><div class="baris"><button class="tbl" id="eks">Ekspor progres</button><button class="tbl" id="imp">Impor progres</button><button class="tbl bahaya" id="hps">Hapus semua</button><input type="file" id="berkas" accept=".json,application/json" hidden></div></section>`);
